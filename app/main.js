@@ -114,8 +114,11 @@ function route() {
 function buildOptions() {
   const cat = $("#category");
   const store = $("#store");
-  for (const c of CATEGORIES) { const o = document.createElement("option"); o.value = c; o.textContent = c === "All" ? "All categories" : c; cat.appendChild(o); }
-  for (const s of STORES) { const o = document.createElement("option"); o.value = s; o.textContent = s === "All" ? "All stores" : s; store.appendChild(o); }
+  const count = (list, key) => { const n = {}; for (const d of deals) n[d[key]] = (n[d[key]] || 0) + 1; return n; };
+  const catN = count(deals, "category");
+  const storeN = count(deals, "store");
+  for (const c of CATEGORIES) { const o = document.createElement("option"); o.value = c; o.textContent = c === "All" ? "All categories (" + deals.length + ")" : c + " (" + (catN[c] || 0) + ")"; cat.appendChild(o); }
+  for (const s of STORES) { const o = document.createElement("option"); o.value = s; o.textContent = s === "All" ? "All stores (" + deals.length + ")" : s + " (" + (storeN[s] || 0) + ")"; store.appendChild(o); }
 }
 
 function bindControls() {

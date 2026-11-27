@@ -47,6 +47,17 @@ h1 .ember { filter: saturate(1.4); }
 .stat { background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--radius); padding: 14px 16px; }
 .stat b { display: block; font-size: 26px; color: var(--gold); line-height: 1.1; }
 .stat span { font-size: 13px; color: var(--muted); }
+.hero {
+  background: linear-gradient(100deg, #3a1408, #241114 65%);
+  border: 1px solid #6b2d16;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin: 22px 0 0;
+}
+.hero-kicker { margin: 0 0 4px; color: var(--ember-soft); letter-spacing: .14em; text-transform: uppercase; font-size: 12px; font-weight: 700; }
+.hero-deal { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.3; }
+.hero-deal a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--ember); }
+.hero-sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
 .controls {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr;

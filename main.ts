@@ -1,7 +1,7 @@
 // Ember Friday — Black Friday deal finder (Node 22, stdlib only).
 //
 // The site is app/: plain static files a browser opens at
-// app/index.html (ES modules + CSS, no build step), its 44 deals
+// app/index.html (ES modules + CSS, no build step), its 56 deals
 // held in its own app/data.js. Nothing it runs, styles or shows
 // loads over the network; each deal only links out to its store.
 //

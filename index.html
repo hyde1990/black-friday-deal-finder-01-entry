@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ember Friday: 57 real Black Friday and Cyber Monday deals, checked 27 Nov 2026, with honest verdicts and cross-store comparison.">
+<title>Ember Friday — Real Black Friday Deals, Checked Today</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">Black Friday · 27 Nov — Cyber Monday · 30 Nov 2026</p>
+    <h1><span class="ember">🔥</span> Ember Friday</h1>
+    <p class="tagline">Real deals, checked today — with an honest verdict on each one.</p>
+    <p class="checked-line" id="checked-line">Checked 27 Nov 2026, 19:30 UTC.</p>
+    <p class="countdown" id="countdown" aria-live="off"></p>
+  </div>
+</header>
+<main class="wrap" id="app">
+  <section class="stats" id="stats" aria-label="Board totals"></section>
+  <section id="list-view" aria-label="Deal finder">
+    <form class="controls" id="controls" onsubmit="return false">
+      <label class="field field-search">Search
+        <input id="search" type="search" placeholder="Try “AirPods”, “Dyson”, “TV”…" autocomplete="off">
+      </label>
+      <label class="field">Category
+        <select id="category"></select>
+      </label>
+      <label class="field">Store
+        <select id="store"></select>
+      </label>
+      <label class="field">Min. discount
+        <select id="min-discount">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="30">30% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label class="field">Verdict
+        <select id="verdict">
+          <option value="all">Any verdict</option>
+          <option value="new-low">New low only</option>
+          <option value="strong">Strong deals</option>
+          <option value="good">Good deals</option>
+          <option value="fair">Fair deals</option>
+          <option value="routine">Routine sales</option>
+        </select>
+      </label>
+      <label class="field">Max price ($)
+        <input id="max-price" type="number" min="0" step="1" placeholder="No limit">
+      </label>
+      <label class="field">Sort by
+        <select id="sort">
+          <option value="score">Best deal score</option>
+          <option value="discount">Biggest discount</option>
+          <option value="savings">Most dollars saved</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="new-low">New lows first</option>
+        </select>
+      </label>
+      <button class="btn btn-ghost" type="button" id="clear-filters">Clear filters</button>
+      <a class="btn btn-ghost" href="#/compare">Compare across stores</a>
+    </form>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="detail-view" hidden aria-label="Deal detail"></section>
+  <section class="method" aria-label="How the deals were checked">
+    <h2>How to read this board</h2>
+    <ul>
+      <li><b>NEW LOW</b> — a source called it a lowest or best price of 2026, and the cut is 30% or more.</li>
+      <li><b>STRONG DEAL</b> — 45% off or more. <b>GOOD DEAL</b> — 30–44% off. <b>FAIR DEAL</b> — 20–29% off.</li>
+      <li><b>ROUTINE SALE</b> — under 20% off. The price is real; the bargain is not. We say so instead of dressing it up.</li>
+      <li>Every discount is computed from the two prices printed on the card — sale price and usual price — so the maths always adds up.</li>
+      <li>Six products are listed at more than one store each. Open a deal to see the same product compared, cheapest first.</li>
+      <li>All 57 deals were checked on Black Friday, 27 Nov 2026 at 19:30 UTC, at the store or deals source named on each card. Prices can change; the store link is the check.</li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Ember Friday is an independent deal finder built for make.fun's Black Friday bounty. It is not affiliated with Amazon, Walmart, Best Buy, Target or Kate Spade. Store names are used only to say where a deal was found.</p>
+    <p>Prices in USD, as shown by the named store or deals source on 27 Nov 2026. Check the store link before buying.</p>
+  </div>
+</footer>
+</body>
+</html>
