@@ -126,6 +126,8 @@ input:focus, select:focus { outline: 2px solid var(--ember); outline-offset: 1px
 .badge-good { background: var(--blue); color: #0b2536; }
 .badge-fair { background: #d8c690; color: #33270a; }
 .badge-routine { background: #5a3a3a; color: #f3d9d9; }
+.badge-low { background: #c77dff; color: #2b0a3d; }
+.card-top, .detail-top { flex-wrap: wrap; }
 .card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
 .card h3 a { color: var(--ink); text-decoration: none; }
 .card h3 a:hover { color: var(--ember-soft); }

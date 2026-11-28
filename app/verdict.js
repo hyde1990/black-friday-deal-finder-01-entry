@@ -38,6 +38,23 @@ export function dealScore(deal) {
   return Math.min(100, Math.round(pct * 0.7 + dollars + lowBonus));
 }
 
+// Second badge for deals a source called a lowest/best price of 2026.
+// Shown alongside the discount verdict, never instead of it: a deal can
+// be an all-time low and still only a FAIR or ROUTINE bargain by percent.
+export function lowBadgeHTML(deal) {
+  return deal.low ? "<span class=\"badge badge-low\">ALL-TIME LOW</span>" : "";
+}
+
+// Format an ISO check timestamp as "28 Nov 2026, 02:06 UTC", so each deal
+// shows its own check time instead of the board-wide check date.
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export function formatChecked(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso);
+  return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear() + ", "
+    + String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0") + " UTC";
+}
+
 export function verdictCounts(list) {
   const out = { "new-low": 0, strong: 0, good: 0, fair: 0, routine: 0 };
   for (const d of list) out[verdictFor(d).key] += 1;

@@ -4,7 +4,7 @@
 // product photos are fetched, so the first load stays tiny and
 // nothing can show a borrowed image.
 
-import { discountPct, savings, formatMoney, verdictFor, dealScore } from "./verdict.js";
+import { discountPct, savings, formatMoney, verdictFor, dealScore, lowBadgeHTML, formatChecked } from "./verdict.js";
 import { escapeHtml, escapeAttr } from "./compare.js";
 
 const CATEGORY_HUE = {
@@ -26,14 +26,14 @@ export function cardHTML(d) {
     + "<span class=\"thumb-cat\">" + escapeHtml(d.category) + "</span></div>"
     + "<div class=\"card-body\">"
     + "<div class=\"card-top\"><span class=\"store\">" + escapeHtml(d.store) + "</span>"
-    + "<span class=\"badge badge-" + v.key + "\">" + v.label + "</span></div>"
+    + "<span class=\"badge badge-" + v.key + "\">" + v.label + "</span>" + lowBadgeHTML(d) + "</div>"
     + "<h3><a href=\"#/deal/" + escapeAttr(d.id) + "\">" + escapeHtml(d.title) + "</a></h3>"
     + "<p class=\"prices\"><span class=\"price\">" + formatMoney(d.price) + "</span>"
     + "<span class=\"was\">" + formatMoney(d.was) + "</span>"
     + "<span class=\"pct\">−" + pct + "%</span></p>"
     + "<p class=\"save\">Save " + formatMoney(savings(d)) + " · Score " + dealScore(d) + "/100</p>"
     + "<p class=\"note\">" + escapeHtml(d.note) + "</p>"
-    + "<p class=\"checked\">Checked 27 Nov 2026, 19:30 UTC · " + escapeHtml(d.source) + "</p>"
+    + "<p class=\"checked\">Checked " + formatChecked(d.checked) + " · " + escapeHtml(d.source) + "</p>"
     + "<div class=\"card-actions\"><a class=\"btn\" href=\"" + escapeAttr(d.url) + "\" target=\"_blank\" rel=\"noopener\">Shop at " + escapeHtml(d.store) + " ↗</a>"
     + "<a class=\"btn btn-ghost\" href=\"#/deal/" + escapeAttr(d.id) + "\">Details</a></div>"
     + "</div></article>";
